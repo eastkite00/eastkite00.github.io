@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dongyeon (Daniel) Kang</title>
+  <meta name="description" content="Dongyeon (Daniel) Kang, M.S. in Data Science at the University of Michigan. Statistical evaluation of AI systems and benchmark exposure detection.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Dongyeon (Daniel) Kang">
+  <meta property="og:description" content="Statistical evaluation of AI systems and benchmark exposure detection.">
+  <meta property="og:image" content="assets/img/profile.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="inner">
+      <a class="brand" href="#about">Dongyeon (Daniel) Kang</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#presentations">Presentations &amp; Awards</a></li>
+        <li><a href="assets/Dongyeon_Kang_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- About -->
+    <section id="about" class="hero">
+      <img class="portrait" src="assets/img/profile.jpg" alt="Portrait of Dongyeon Kang">
+      <div>
+        <h1>Dongyeon (Daniel) Kang</h1>
+        <p class="title">M.S. in Data Science, University of Michigan</p>
+        <p>I study statistical methods for evaluating AI systems. Working with Professor Yuekai Sun, I build tests that ask whether a language model's benchmark score reflects real ability or prior exposure to the test, and how confident we can be in that answer. As an AI Engineer Intern at KLA, I also built and deployed an LLM agent for semiconductor logistics, where I learned that a fluent answer is not evidence. I am applying to PhD programs for Fall 2027.</p>
+        <ul class="contact">
+          <li><a href="mailto:kangdy@umich.edu">kangdy@umich.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/dongyeon-kang-3b0a92245/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="assets/Dongyeon_Kang_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Interests -->
+    <section id="interests">
+      <h2>Interests</h2>
+      <ul class="plain">
+        <li>Statistical evaluation of large language models and AI agents</li>
+        <li>Benchmark contamination and exposure detection</li>
+        <li>Uncertainty quantification and multiple testing for model evaluation</li>
+        <li>Evaluation of agentic AI systems on real-world tasks</li>
+      </ul>
+    </section>
+
+    <!-- Coursework -->
+    <section id="coursework">
+      <h2>Coursework</h2>
+      <p class="course-term">Current (Fall 2026)</p>
+      <p class="courses">CSE 595 Natural Language Processing · CSE 598 Open Source Innovation and Impact</p>
+      <p class="course-term">Selected graduate coursework, University of Michigan</p>
+      <p class="courses">STATS 511 Introduction to Statistical Theory · STATS 531 Analysis of Time Series · STATS 547 Mathematics of Data · STATS 500 Regression Analysis · DATASCI 551 Bayesian Modeling · IOE 570 Design of Experiments · EECS 484 Database Management Systems · SI 623 Research Methods for Information Professionals</p>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="edu-item">
+        <div class="entry"><strong>University of Michigan, Ann Arbor</strong><span class="when">Aug 2025 – Dec 2026 (expected)</span></div>
+        <div class="sub">M.S. in Data Science · GPA 3.79/4.0</div>
+      </div>
+      <div class="edu-item">
+        <div class="entry"><strong>Pennsylvania State University, University Park</strong><span class="when">Aug 2019 – Dec 2024</span></div>
+        <div class="sub">B.S. in Data Sciences, Applied Data Sciences option · GPA 3.68/4.0 · Dean's List, five semesters</div>
+      </div>
+    </section>
+
+    <!-- Research & Projects -->
+    <section id="research">
+      <h2>Research &amp; Projects</h2>
+
+      <article class="card">
+        <h3>Measuring Benchmark Exposure in Large Language Models <span class="badge">Ongoing</span></h3>
+        <p class="meta">Aug 2025 – Present · Department of Statistics, University of Michigan · Advised by Professor Yuekai Sun</p>
+        <p class="summary">An answer-free test of whether a language model has seen a benchmark, built from the model's token log-likelihoods and calibrated against a clean reference model.</p>
+        <dl class="fields">
+          <dt>Role</dt><dd>Research assistant, implementation and statistical analysis</dd>
+          <dt>Result</dt><dd>Detected gold-patch exposure in two of four open-weight models on SWE-bench Verified that the standard file-localization check did not reliably detect</dd>
+          <dt>Status</dt><dd>Poster accepted at the 2026 U-M Data Science and AI Summit</dd>
+        </dl>
+        <details>
+          <summary>Details</summary>
+          <h4>Background</h4>
+          <p>Benchmarks are the field's ground truth, yet a model trained on the test can score well without the ability the benchmark names. Most contamination detectors rely on a score and a threshold with little statistical control.</p>
+          <h4>Approach</h4>
+          <p>A difference-in-differences design contrasts GSM8K, a benchmark of grade-school math problems, with GSM1k, a newer set written to mirror it, comparing the target model with a clean reference model and matching questions on length. I screened 99 candidate metrics, built from 11 core statistics and 9 token weightings, with 10,000 bootstrap resamples and false discovery rate control.</p>
+          <h4>Results</h4>
+          <p>Many metrics that first seemed to detect exposure faded after length matching, and five held up after correcting for multiple comparisons. In a positive control built with infini-gram, the tested model's metric profile tracked an OLMo-2 checkpoint known to have seen the GSM8K test set, with a rank correlation of 0.69, more closely than low-exposure models at 0.47 or lower. Extending the design to SWE-bench Verified with a fresh counterpart of 263 recent issues from the same repositories separated memory of the test from familiarity with a codebase.</p>
+          <h4>My contribution</h4>
+          <p>Implemented the exposure measures, built the fresh SWE-bench counterpart, and ran the screening study and statistical tests.</p>
+        </details>
+      </article>
+
+      <article class="card">
+        <figure>
+          <img src="assets/img/kla-poster.jpg" alt="Dongyeon Kang standing next to his AR Manager Part Tracking Agent poster at KLA">
+          <figcaption>Presenting the AR Manager Part Tracking Agent at the KLA poster board session</figcaption>
+        </figure>
+        <h3>AR Manager, Part Tracking Agent</h3>
+        <p class="meta">May 2026 – Aug 2026 · AI Engineer Intern, Global Operations, KLA Corporation, Ann Arbor</p>
+        <p class="summary">An LLM agent that traces failed semiconductor equipment parts across failure records and DHL logistics data, deployed as an internal web application for manufacturing design engineers.</p>
+        <dl class="fields">
+          <dt>Role</dt><dd>Built the data integration, the agent, and the classification layer</dd>
+          <dt>Result</dt><dd>Nearly 90 percent of about 1,000 surveyed employees across KLA's U.S. sites rated the agent helpful or very helpful</dd>
+          <dt>Recognition</dt><dd>Findings on missing receipt records recognized at a Global Operations quarterly meeting</dd>
+        </dl>
+        <details>
+          <summary>Details</summary>
+          <h4>Background</h4>
+          <p>When a part fails inside a chipmaker's fab, engineers cannot begin a failure investigation until they locate it, and its movement is scattered across datasets that identify the same part with inconsistent keys.</p>
+          <h4>Process</h4>
+          <p>I joined more than 10 million records across five datasets in Palantir Foundry, modeled them as queryable objects in Ontology Manager, and built an AIP Logic Function in which an LLM queries those objects with SQL tools under fixed business rules. I later rebuilt the agent in Python with OpenAI SDK tool orchestration and deployed it as a Streamlit application.</p>
+          <h4>Result</h4>
+          <p>Because a wrong answer arrived in the same confident prose as a right one, I moved status assignment into a deterministic seven-stage classification layer and left the LLM only to explain it. Validating that layer showed, with Wilson confidence intervals, that the receipt records used as ground truth had systematic gaps, and the Global Operations and logistics teams used the finding to refine how receipts are recorded.</p>
+          <h4>My contribution</h4>
+          <p>Built the data model, the agent, and the classification layer, evaluated the classified edge cases, and presented the work at the KLA poster board session.</p>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>Wearable Signals of Surgeon Fatigue and Stress <span class="badge">Ongoing</span></h3>
+        <p class="meta">Aug 2026 – Present · Department of Industrial and Operations Engineering, University of Michigan · With Professors Eunshin Byon and Oshin Tyagi</p>
+        <p class="summary">A statistical analysis of muscle, posture, and heart signals recorded during surgery to learn when and how surgeons tire.</p>
+        <dl class="fields">
+          <dt>Role</dt><dd>Data pipeline and statistical modeling</dd>
+          <dt>Result</dt><dd>Preliminary results show no muscle-fatigue signal once effort and posture are controlled, while heart rate rose in every case</dd>
+          <dt>Status</dt><dd>In progress</dd>
+        </dl>
+        <details>
+          <summary>Details</summary>
+          <h4>Background</h4>
+          <p>The team set out to detect performance-relevant fatigue from wearable sensors, combining EMG from eight muscle sites, Xsens motion capture, ECG, and accelerometry with surgeons' own ratings of difficulty and effort.</p>
+          <h4>Process</h4>
+          <p>I built a pipeline that aligns these signals for each surgery and fit mixed models with a random intercept and time slope per case, correcting for multiple comparisons across muscles with the Holm method.</p>
+          <h4>Result</h4>
+          <p>Muscle load followed posture rather than time in surgery. Heart rate rose by about 8 beats per minute from start to end in all ten cases, and about 70 percent of the rise remained unexplained by posture and movement, one of the reasons the team shifted its focus from fatigue toward stress. These results are preliminary given the small sample.</p>
+          <h4>Next</h4>
+          <p>We now plan to test whether the signals worth watching differ by type of surgery.</p>
+        </details>
+      </article>
+
+      <article class="card">
+        <h3>Mechanistic Modeling of Particulate Matter Dynamics</h3>
+        <p class="meta">Jan 2026 – Apr 2026 · STATS 531 course project, University of Michigan</p>
+        <p class="summary">A time series study of fine particulate matter combining a seasonal regression with ARMA(3,1) errors and a nonlinear mechanistic state-space model.</p>
+        <dl class="fields">
+          <dt>Methods</dt><dd>AIC-based grid search, spectral coherence analysis, POMP with iterated filtering</dd>
+          <dt>Result</dt><dd>Identified wind dispersion as the dominant removal factor and found the confounded temperature effect negligible</dd>
+        </dl>
+      </article>
+
+      <article class="card">
+        <h3>Stock Market Sentiment Analysis</h3>
+        <p class="meta">May 2024 – Dec 2024 · College of Information Sciences and Technology, Penn State · Advised by Dr. Kaamran Raahemifar</p>
+        <p class="summary">Predicting stock price direction from text sentiment with lexicon-based models, compared against transformer-based approaches.</p>
+        <dl class="fields">
+          <dt>Result</dt><dd>78 percent accuracy in predicting price direction, and a real-time ingestion pipeline that cut data retrieval from 20 minutes to under a minute</dd>
+          <dt>Presented</dt><dd>ICDS Day 2024 poster session, Penn State</dd>
+        </dl>
+      </article>
+
+      <article class="card">
+        <h3>Data Quality Management</h3>
+        <p class="meta">May 2025 – Aug 2025 · Data Quality Management Intern, 2e Consulting, Seoul</p>
+        <p class="summary">Assessed and redesigned data schemas across 685 public institution datasets using ISO 8000-aligned standards, and built rule-based SQL validation pipelines that reduced manual auditing time by 20 percent.</p>
+      </article>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications">
+      <h2>Publications</h2>
+      <ol class="pubs">
+        <li>
+          <strong>Answer-free detection of benchmark exposure in large language models</strong> (working title)<br>
+          <strong>Dongyeon Kang</strong>, Yuekai Sun<br>
+          <span class="venue">In preparation</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Presentations & Awards -->
+    <section id="presentations">
+      <h2>Presentations &amp; Awards</h2>
+      <h3 style="font-size:16px;margin:0 0 8px;">Presentations</h3>
+      <ul class="plain">
+        <li><strong>2026 U-M Data Science and AI Summit</strong>, Michigan Institute for Data and AI in Society, poster on measuring benchmark exposure in large language models, December 2026</li>
+        <li><strong>KLA poster board session</strong>, Ann Arbor, poster on the AR Manager Part Tracking Agent, Summer 2026</li>
+        <li><strong>ICDS Day 2024</strong>, Institute for Computational and Data Sciences, Penn State, poster on stock market sentiment analysis, 2024</li>
+      </ul>
+      <h3 style="font-size:16px;margin:18px 0 8px;">Awards</h3>
+      <ul class="plain">
+        <li><strong>The Michigander EV Scholars Scholarship</strong>, Michigan Economic Development Corporation and University of Michigan (Mcity), 2025–26</li>
+        <li><strong>Recognition at the Global Operations Quarterly Meeting</strong>, KLA Corporation, 2026</li>
+        <li><strong>Dean's List</strong>, Pennsylvania State University, five semesters, Fall 2022 to Fall 2024</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>© 2026 Dongyeon Kang · Last updated December 2026</footer>
+</body>
+</html>
