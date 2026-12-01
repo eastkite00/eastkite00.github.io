@@ -23,7 +23,6 @@
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#research">Research</a></li>
-        <li><a href="#publications">Publications</a></li>
         <li><a href="#presentations">Presentations &amp; Awards</a></li>
         <li><a href="assets/Dongyeon_Kang_CV.pdf" target="_blank" rel="noopener">CV</a></li>
       </ul>
@@ -40,9 +39,10 @@
         <p class="title">M.S. in Data Science, University of Michigan</p>
         <p>I study statistical methods for evaluating AI systems. Working with Professor Yuekai Sun, I build tests that ask whether a language model's benchmark score reflects real ability or prior exposure to the test, and how confident we can be in that answer. As an AI Engineer Intern at KLA, I also built and deployed an LLM agent for semiconductor logistics, where I learned that a fluent answer is not evidence. I am applying to PhD programs for Fall 2027.</p>
         <ul class="contact">
+          <li><a class="btn-primary" href="assets/Dongyeon_Kang_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></li>
           <li><a href="mailto:kangdy@umich.edu">kangdy@umich.edu</a></li>
           <li><a href="https://www.linkedin.com/in/dongyeon-kang-3b0a92245/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="assets/Dongyeon_Kang_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></li>
+          <li><a href="https://github.com/eastkite00" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
       </div>
     </section>
@@ -50,11 +50,13 @@
     <!-- Interests -->
     <section id="interests">
       <h2>Interests</h2>
-      <ul class="plain">
-        <li>Statistical evaluation of large language models and AI agents</li>
-        <li>Benchmark contamination and exposure detection</li>
-        <li>Uncertainty quantification and multiple testing for model evaluation</li>
-        <li>Evaluation of agentic AI systems on real-world tasks</li>
+      <ul class="chips">
+        <li>AI evaluation</li>
+        <li>Benchmark contamination</li>
+        <li>Agentic AI</li>
+        <li>Uncertainty quantification</li>
+        <li>Multiple testing</li>
+        <li>Statistical inference</li>
       </ul>
     </section>
 
@@ -62,7 +64,7 @@
     <section id="coursework">
       <h2>Coursework</h2>
       <p class="course-term">Current (Fall 2026)</p>
-      <p class="courses">CSE 595 Natural Language Processing · CSE 598 Open Source Innovation and Impact</p>
+      <p class="courses">CSE 595 Natural Language Processing · STATS 750 Directed Reading</p>
       <p class="course-term">Selected graduate coursework, University of Michigan</p>
       <p class="courses">STATS 511 Introduction to Statistical Theory · STATS 531 Analysis of Time Series · STATS 547 Mathematics of Data · STATS 500 Regression Analysis · DATASCI 551 Bayesian Modeling · IOE 570 Design of Experiments · EECS 484 Database Management Systems · SI 623 Research Methods for Information Professionals</p>
     </section>
@@ -114,6 +116,17 @@
         <h3>AR Manager, Part Tracking Agent</h3>
         <p class="meta">May 2026 – Aug 2026 · AI Engineer Intern, Global Operations, KLA Corporation, Ann Arbor</p>
         <p class="summary">An LLM agent that traces failed semiconductor equipment parts across failure records and DHL logistics data, deployed as an internal web application for manufacturing design engineers.</p>
+        <div class="flow" aria-label="How the agent works">
+          <div class="step"><span class="num">1</span>Failure records and logistics data</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step"><span class="num">2</span>Joined and modeled as objects in Palantir Foundry</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step"><span class="num">3</span>LLM queries the objects with SQL tools under fixed business rules</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step"><span class="num">4</span>Deterministic classification assigns each part's status</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step"><span class="num">5</span>LLM explains the status in a tracking summary</div>
+        </div>
         <dl class="fields">
           <dt>Role</dt><dd>Built the data integration, the agent, and the classification layer</dd>
           <dt>Result</dt><dd>Nearly 90 percent of about 1,000 surveyed employees across KLA's U.S. sites rated the agent helpful or very helpful</dd>
@@ -133,6 +146,10 @@
       </article>
 
       <article class="card">
+        <figure>
+          <img class="chart" src="assets/img/surgeon-hr.png" alt="Heart rate rising over the course of ten surgeries">
+          <figcaption>Heart rate across ten surgeries by percent of surgery time, one line per case and the average in black (preliminary)</figcaption>
+        </figure>
         <h3>Wearable Signals of Surgeon Fatigue and Stress <span class="badge">Ongoing</span></h3>
         <p class="meta">Aug 2026 – Present · Department of Industrial and Operations Engineering, University of Michigan · With Professors Eunshin Byon and Oshin Tyagi</p>
         <p class="summary">A statistical analysis of muscle, posture, and heart signals recorded during surgery to learn when and how surgeons tire.</p>
@@ -155,23 +172,40 @@
       </article>
 
       <article class="card">
-        <h3>Mechanistic Modeling of Particulate Matter Dynamics</h3>
-        <p class="meta">Jan 2026 – Apr 2026 · STATS 531 course project, University of Michigan</p>
-        <p class="summary">A time series study of fine particulate matter combining a seasonal regression with ARMA(3,1) errors and a nonlinear mechanistic state-space model.</p>
+        <figure>
+          <img class="chart" src="assets/img/pm-wind.png" alt="Mean log PM2.5 falls as wind speed rises">
+          <figcaption>Mean log fine particulate matter by wind speed bin, the pattern that motivated modeling wind as a removal mechanism</figcaption>
+        </figure>
+        <h3>Mechanistic Modeling of Fine Particulate Matter Dynamics <span class="badge">Team project</span></h3>
+        <p class="meta">Jan 2026 – Apr 2026 · STATS 531 Analysis of Time Series course project, University of Michigan</p>
+        <p class="summary">A partially observed Markov process model of daily fine particulate matter at the Sihwa Industrial Complex station in South Korea, built on an earlier regression with ARMA errors.</p>
         <dl class="fields">
-          <dt>Methods</dt><dd>AIC-based grid search, spectral coherence analysis, POMP with iterated filtering</dd>
-          <dt>Result</dt><dd>Identified wind dispersion as the dominant removal factor and found the confounded temperature effect negligible</dd>
+          <dt>Role</dt><dd>Ran the POMP iterated filtering searches and convergence diagnostics on the university computing cluster</dd>
+          <dt>Data</dt><dd>1,551 days of air quality and weather measurements, January 2021 to March 2025</dd>
+          <dt>Methods</dt><dd>Regression with ARMA(3,1) errors, cross-correlation and spectral coherence analysis, POMP with iterated filtering and a global search over 100 starting points</dd>
+          <dt>Result</dt><dd>Wind was the dominant removal mechanism, and the strong temperature effect in the regression turned out to be seasonal confounding</dd>
         </dl>
+        <p class="links"><a class="btn-small" href="assets/STATS531_Final_Report.pdf" target="_blank" rel="noopener">Final report (PDF)</a></p>
+        <details>
+          <summary>Details</summary>
+          <h4>Background</h4>
+          <p>The midterm model linked fine particulate matter to temperature, humidity, and wind with ARMA(3,1) errors, but it could not say how weather drives particles to build up and disperse.</p>
+          <h4>Process</h4>
+          <p>The final model treats the true concentration as a latent state shaped by temperature-driven boundary layer mixing, humidity, wind dispersion, and a seasonal emission rate, with parameters estimated by iterated filtering.</p>
+          <h4>Result</h4>
+          <p>The model reached a log-likelihood comparable to a standalone ARMA(3,1) benchmark while giving physically interpretable parameters. Temperature-driven mixing became negligible once seasonal variation was modeled, wind emerged as the main removal mechanism, and the humidity effect was only weakly identified.</p>
+        </details>
       </article>
 
       <article class="card">
-        <h3>Stock Market Sentiment Analysis</h3>
+        <h3>Financial News Sentiment Analysis</h3>
         <p class="meta">May 2024 – Dec 2024 · College of Information Sciences and Technology, Penn State · Advised by Dr. Kaamran Raahemifar</p>
-        <p class="summary">Predicting stock price direction from text sentiment with lexicon-based models, compared against transformer-based approaches.</p>
+        <p class="summary">Predicting stock price direction from the sentiment of financial news, comparing lexicon-based models with finance-tuned transformer models such as FinBERT.</p>
         <dl class="fields">
           <dt>Result</dt><dd>78 percent accuracy in predicting price direction, and a real-time ingestion pipeline that cut data retrieval from 20 minutes to under a minute</dd>
           <dt>Presented</dt><dd>ICDS Day 2024 poster session, Penn State</dd>
         </dl>
+        <p class="links"><a class="btn-small" href="https://github.com/eastkite00/Financial_News_Sentiment_Analysis" target="_blank" rel="noopener">Code on GitHub</a></p>
       </article>
 
       <article class="card">
@@ -181,18 +215,6 @@
       </article>
     </section>
 
-    <!-- Publications -->
-    <section id="publications">
-      <h2>Publications</h2>
-      <ol class="pubs">
-        <li>
-          <strong>Answer-free detection of benchmark exposure in large language models</strong> (working title)<br>
-          <strong>Dongyeon Kang</strong>, Yuekai Sun<br>
-          <span class="venue">In preparation</span>
-        </li>
-      </ol>
-    </section>
-
     <!-- Presentations & Awards -->
     <section id="presentations">
       <h2>Presentations &amp; Awards</h2>
@@ -200,11 +222,11 @@
       <ul class="plain">
         <li><strong>2026 U-M Data Science and AI Summit</strong>, Michigan Institute for Data and AI in Society, poster on measuring benchmark exposure in large language models, December 2026</li>
         <li><strong>KLA poster board session</strong>, Ann Arbor, poster on the AR Manager Part Tracking Agent, Summer 2026</li>
-        <li><strong>ICDS Day 2024</strong>, Institute for Computational and Data Sciences, Penn State, poster on stock market sentiment analysis, 2024</li>
+        <li><strong>ICDS Day 2024</strong>, Institute for Computational and Data Sciences, Penn State, poster on financial news sentiment analysis, 2024</li>
       </ul>
       <h3 style="font-size:16px;margin:18px 0 8px;">Awards</h3>
       <ul class="plain">
-        <li><strong>The Michigander EV Scholars Scholarship</strong>, Michigan Economic Development Corporation and University of Michigan (Mcity), 2025–26</li>
+        <li><strong>The Michigander EV Scholars Scholarship</strong>, Michigan Economic Development Corporation and University of Michigan (Mcity), 2025–26 · <a href="assets/Michigander_EV_Scholars_Award_Letter.pdf" target="_blank" rel="noopener">Award letter</a></li>
         <li><strong>Recognition at the Global Operations Quarterly Meeting</strong>, KLA Corporation, 2026</li>
         <li><strong>Dean's List</strong>, Pennsylvania State University, five semesters, Fall 2022 to Fall 2024</li>
       </ul>
